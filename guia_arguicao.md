@@ -18,12 +18,14 @@ Material de apoio da equipe (Vithor dos Santos, Murilo Pantoja e João Felipe). 
 11. **Por que o GitHub e não o DOI?** O arquivo do DOI está truncado (auditoria na Seção 3.2), e a versão *symptom* só está no repositório dos autores.
 12. **Houve overfitting?** Na base congelada, não. Na estratégia A, há sinal depois da época 6 (loss de validação subindo), contido pelo early stopping. A B foi mais estável.
 13. **O ganho do fine-tuning valeu o custo?** Sim em relação à base congelada (F1 0,903 → 0,950; erros na validação 31 → 15). A B não compensa em relação à A: 76% mais tempo para uma diferença dentro do ruído.
+14. **O teste confirmou a validação?** Sim. A estratégia A fez F1 macro **0,951 no teste** (IC95% 0,927–0,971) contra 0,950 na validação; congelada 0,883 (val 0,903) e B 0,963 (val 0,952). Nas três, o valor de validação cabe no IC do teste, e a ordem se manteve. Falso saudável no teste: 16 (congelada), **1** (A) e 0 (B) de 370 imagens doentes.
+15. **A B foi melhor no teste; não deviam ter escolhido a B?** Não. B − A no teste = +0,013, com IC pareado de −0,002 a +0,029: inclui zero, então continua sendo empate. E o teste não pode mudar a escolha: se mudasse, ele viraria um segundo conjunto de validação e deixaria de medir o desempenho de forma honesta.
+16. **Como rodaram o teste se a sessão do treino tinha expirado?** Sem retreinar: as células de "retomada da sessão" recarregaram os pesos salvos no Drive, conferiram que a divisão recalculada é idêntica à do CSV do treino e que o F1 de validação recalculado bate com o registrado (0,9028 / 0,9500 / 0,9518). Só então o teste foi liberado, uma única vez.
 
 ## Checklist depois da defesa intermediária
 
-- [ ] Incorporar as orientações da professora. Se for preciso retreinar, retreinar **antes** de liberar o teste.
-- [ ] Na célula de configuração, `RUN_FINAL_TEST = True`; rodar a Seção 12 (avaliação única no teste).
-- [ ] Escrever a discussão da Seção 12 e a linha "Resultado no teste" da Seção 14.
+- [x] Na célula de configuração, `RUN_FINAL_TEST = True`; rodar a Seção 12 (avaliação única no teste).
+- [x] Escrever a discussão da Seção 12 e a linha "Resultado no teste" da Seção 14.
 - [ ] Salvar o notebook **com as saídas** no GitHub (*Arquivo → Salvar uma cópia no GitHub*).
 - [ ] Slides (até 12 min, sem foco em código; todos apresentam).
 - [ ] Classroom: slides + `modelo_recomendado.keras` + `modelo_recomendado_info.json` (link da pasta do Drive `cnn_efficientnetb1_bracol/modelos`).
